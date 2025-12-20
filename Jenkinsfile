@@ -13,12 +13,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
-            steps {
-                git 'https://github.com/tejas-shewale/job-portal-react.git'
-            }
-        }
-
         stage('Install Dependencies') {
             steps {
                 sh 'npm install'
@@ -41,18 +35,9 @@ pipeline {
             steps {
                 sh '''
                 docker rm -f job-portal-test || true
-                docker run -d --name job-portal-test -p 8081:80 job-portal-react
+                docker run -d --name job-portal-test -p 8085:80 job-portal-react
                 '''
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'CI Pipeline Successful'
-        }
-        failure {
-            echo 'Pipeline Failed'
         }
     }
 }
