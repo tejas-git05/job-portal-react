@@ -21,7 +21,12 @@ pipeline {
 
         stage('Build React App') {
             steps {
-                bat 'npm run build'
+                bat '''
+                    set VITE_CLERK_PUBLISHABLE_KEY=%VITE_CLERK_PUBLISHABLE_KEY%
+                    set VITE_SUPABASE_URL=%VITE_SUPABASE_URL%
+                    set VITE_SUPABASE_ANON_KEY=%VITE_SUPABASE_ANON_KEY%
+                    npm run build
+                '''
             }
         }
 
