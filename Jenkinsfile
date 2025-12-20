@@ -15,29 +15,38 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                sh 'npm install'
+                bat 'npm install'
             }
         }
 
         stage('Build React App') {
             steps {
-                sh 'npm run build'
+                bat 'npm run build'
             }
         }
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t job-portal-react .'
+                bat 'docker build -t job-portal-react .'
             }
         }
 
         stage('Run Container Test') {
             steps {
-                sh '''
-                docker rm -f job-portal-test || true
+                bat '''
+                docker rm -f job-portal-test || exit 0
                 docker run -d --name job-portal-test -p 8085:80 job-portal-react
                 '''
             }
+        }
+    }
+
+    post {
+        success {
+            echo '✅ CI Pipeline executed successfully'
+        }
+        failure {
+            echo '❌ CI Pipeline failed'
         }
     }
 }
